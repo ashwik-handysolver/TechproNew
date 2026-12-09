@@ -1,0 +1,6 @@
+{
+  "name": "TechPro Industries Inc.",
+  "description": "Large-format CNC horizontal boring, heavy industrial machining, and CWB-certified custom fabrication in Mississauga, Ontario since 2006.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

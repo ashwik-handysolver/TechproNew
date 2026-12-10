@@ -52,7 +52,7 @@ function Hero({ go }: { go: Go }) {
         </motion.div>
 
         {/* Product stage: transparent cut-out of the real machine photo */}
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none">
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none lg:scale-[1.3] lg:origin-center">
           <div className="absolute inset-[20%] rounded-full bg-brand/15 blur-3xl" />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.img
@@ -63,7 +63,7 @@ function Hero({ go }: { go: Go }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease }}
-              className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.55)]"
+              className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,.45)]"
             />
           </AnimatePresence>
         </div>

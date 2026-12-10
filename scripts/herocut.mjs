@@ -8,6 +8,14 @@ for (const k of ['hero1', 'hero2', 'hero3']) {
   const push = (x, y) => { const i = y * W + x; if (!bg[i] && white(i)) { bg[i] = 1; st.push(i); } };
   for (let x = 0; x < W; x++) { push(x, 0); push(x, H - 1); } for (let y = 0; y < H; y++) { push(0, y); push(W - 1, y); }
   while (st.length) { const i = st.pop(), x = i % W, y = (i / W) | 0; if (x > 0) push(x - 1, y); if (x < W - 1) push(x + 1, y); if (y > 0) push(x, y - 1); if (y < H - 1) push(x, y + 1); }
+  // enclosed white "windows" (backdrop seen through the machine): larger white components also become transparent
+  const seen = new Uint8Array(W * H);
+  for (let s0 = 0; s0 < W * H; s0++) {
+    if (bg[s0] || seen[s0] || !white(s0)) continue;
+    const comp = [s0]; seen[s0] = 1;
+    for (let q = 0; q < comp.length; q++) { const i = comp[q], x = i % W, y = (i / W) | 0; for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) { if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const j = ny * W + nx; if (!seen[j] && !bg[j] && white(j)) { seen[j] = 1; comp.push(j); } } }
+    if (comp.length > 1500) for (const i of comp) bg[i] = 1;
+  }
   const solid = Buffer.alloc(W * H); for (let i = 0; i < W * H; i++) solid[i] = bg[i] ? 0 : 255;
   // erode ~2px (kills light fringe), then feather
   const alpha = await sharp(solid, { raw: { width: W, height: H, channels: 1 } }).blur(3.6).threshold(253).blur(1.1).toColourspace('b-w').raw().toBuffer();

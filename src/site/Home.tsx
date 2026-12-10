@@ -37,10 +37,7 @@ function Hero({ go }: { go: Go }) {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-6 pb-36 pt-32 sm:pt-36 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-10">
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12, delayChildren: 0.1 }} className="relative z-10 max-w-2xl">
-          <motion.p variants={v} transition={{ duration: 0.7, ease }} className="glass mono inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand" />{t(HERO.kicker)}
-          </motion.p>
-          <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
+          <h1 className="text-[2.5rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             {t(HERO.title).split(' ').map((w, k) => (
               <span key={k} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
                 <motion.span className="inline-block" variants={{ hidden: { y: '115%' }, show: { y: 0 } }} transition={{ duration: 0.9, ease, delay: k * 0.07 }}>
@@ -54,24 +51,22 @@ function Hero({ go }: { go: Go }) {
           <motion.div variants={v} transition={{ duration: 0.8, ease }} className="mt-8"><Button onClick={() => go('contact')}>{t('Get In Touch')}</Button></motion.div>
         </motion.div>
 
-        {/* Product stage */}
+        {/* Product stage: clean photo of the real machine on its original white backdrop */}
         <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none">
-          <div className="absolute inset-[6%] rounded-full border border-white/10 spin-slow" />
-          <div className="absolute inset-[18%] rounded-full border border-dashed border-brand/40 spin-slow [animation-direction:reverse]" />
-          <div className="absolute inset-[22%] rounded-full bg-brand/25 blur-3xl" />
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={HERO_MACHINES[i]}
-              src={img(HERO_MACHINES[i])}
-              alt={t('TechPro machine')}
-              initial={{ opacity: 0, scale: 0.88, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 1.06, y: -20 }}
-              transition={{ duration: 0.8, ease }}
-              style={{ x: mX, y: mY, rotate: rot }}
-              className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_40px_60px_rgba(0,0,0,.6)]"
-            />
-          </AnimatePresence>
+          <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/20">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.img
+                key={HERO_MACHINES[i]}
+                src={img(HERO_MACHINES[i])}
+                alt={t('TechPro machine')}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7, ease }}
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            </AnimatePresence>
+          </div>
         </div>
 
         <div className="absolute bottom-24 left-6 flex items-center gap-2 sm:gap-3 lg:bottom-28 lg:left-10" role="tablist" aria-label={t('Hero slides')}>

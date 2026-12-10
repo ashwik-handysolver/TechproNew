@@ -104,7 +104,7 @@ export function Photo({ k, alt, className = '', imgClass = '', parallax = 0, sma
   const y = useTransform(scrollYProgress, [0, 1], [-parallax, parallax]);
   const [loaded, setLoaded] = useState(false);
   return (
-    <div ref={ref} style={style} className={`${/\babsolute\b/.test(className) ? '' : 'relative'} overflow-hidden bg-teal-900 ${loaded ? '' : 'shimmer'} ${className}`}>
+    <div ref={ref} style={style} className={`${/\babsolute\b/.test(className) ? '' : 'relative'} overflow-hidden bg-teal-900 ${className}`}>
       <motion.img
         src={img(k, small)}
         srcSet={small ? undefined : `${img(k, true)} 720w, ${img(k)} 1920w`}
@@ -120,13 +120,8 @@ export function Photo({ k, alt, className = '', imgClass = '', parallax = 0, sma
   );
 }
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return (
-    <p className={`mono inline-flex items-center gap-3 text-[11px] font-semibold uppercase ${light ? 'text-white/70' : 'text-brand'}`}>
-      <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-brand" /></span>
-      {children}
-    </p>
-  );
+export function Eyebrow(_: { children?: ReactNode; light?: boolean }) {
+  return null; // section labels intentionally not rendered
 }
 
 export function Marquee({ items, dark = true }: { items: string[]; dark?: boolean }) {

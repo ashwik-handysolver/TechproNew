@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navbar, Footer, MobileBar, Fabs, type Theme } from './site/Layout';
 import { CursorGlow, Preloader } from './site/ui';
@@ -126,7 +126,7 @@ function AppInner() {
   const go: Go = useCallback((p, m) => {
     if (m) quote.add(m); // "Get details" on a machine puts it on the quote list
     window.history.pushState(null, '', pathFor(lang, p));
-    setLoc({ lang, page: p });
+    startTransition(() => setLoc({ lang, page: p }));
     window.scrollTo({ top: 0 });
   }, [lang, quote]);
 
@@ -177,7 +177,7 @@ function AppInner() {
         <CursorGlow />
         <Navbar page={page} go={go} chrome={{ onLang, theme, onTheme, onSearch: () => setSearchOpen(true) }} />
         <main id="main">
-          <motion.div key={`${lang}-${page}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+          <div key={`${lang}-${page}`}>
             <Suspense fallback={<PageSkeleton />}>
               {page === 'home' && <Home go={go} />}
               {page === 'about' && <About go={go} />}
@@ -188,7 +188,7 @@ function AppInner() {
               {(page === 'privacy' || page === 'terms') && <LegalPage kind={page} />}
               {page === 'notfound' && <NotFound go={go} />}
             </Suspense>
-          </motion.div>
+          </div>
         </main>
         <Footer go={go} />
         <MobileBar page={page} go={go} />

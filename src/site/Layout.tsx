@@ -35,7 +35,7 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
   });
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
   // Lets sticky filter bars slide up to the top when the navbar hides while scrolling down.
-  useEffect(() => { document.documentElement.style.setProperty('--sticky-top', hidden ? '0px' : window.innerWidth >= 640 ? '84px' : '76px'); }, [hidden]);
+  useEffect(() => { document.documentElement.style.setProperty('--sticky-top', hidden ? '0px' : window.innerWidth >= 640 ? '96px' : '84px'); }, [hidden]);
   const nav = (p: PageId) => { setOpen(false); go(p); };
 
   return (
@@ -43,7 +43,7 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
       <motion.header animate={{ y: hidden ? '-130%' : 0 }} transition={{ duration: 0.45, ease }} className="safe-top pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <div className={`pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full pl-3 pr-2 transition-all duration-500 sm:pl-5 ${scrolled ? 'glass bg-teal-950/70 py-1.5 shadow-2xl shadow-black/30' : 'border border-white/10 bg-teal-950/30 py-2.5 backdrop-blur-md'}`}>
           <button onClick={() => nav('home')} aria-label={t('TechPro Industries home')} className="cursor-pointer">
-            <img src={LOGO} alt="TechPro Industries Inc." className={`w-auto transition-all duration-500 ${scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'}`} />
+            <img src={LOGO} alt="TechPro Industries Inc." className={`w-auto transition-all duration-500 ${scrolled ? 'h-10 sm:h-12' : 'h-12 sm:h-14'}`} />
           </button>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label={t('Primary')}>
@@ -72,7 +72,7 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
             className="safe-top safe-bottom fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-teal-950 px-6 py-5 text-white">
             <div className="aurora"><i /><i /><i /></div>
             <div className="relative flex items-center justify-between">
-              <img src={LOGO} alt="" className="h-10 w-auto" />
+              <img src={LOGO} alt="" className="h-12 w-auto" />
               <button onClick={() => setOpen(false)} aria-label={t('Close menu')} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <nav className="relative mt-10 flex flex-1 flex-col" aria-label={t('Mobile')}>

@@ -1,0 +1,24 @@
+{
+  "en": {
+    "home": { "title": "TechPro Industries Inc. — Precision Machining & Fabrication, Mississauga", "desc": "TechPro Industries Inc. is your trusted partner in advanced CNC machining and fabrication in Mississauga, Ontario. Since 2006. Precision. Partnership. Performance." },
+    "about": { "title": "About Us — TechPro Industries Inc.", "desc": "Our mission, vision and values: high-quality, reliable machining and fabrication solutions built on quality, precision, and reliability." },
+    "machines": { "title": "Our Machines — TechPro Industries Inc.", "desc": "Horizontal boring mills, SMART vertical and bridge machining centers, HAAS mills and lathes — specifications of the machinery used at TechPro." },
+    "services": { "title": "Services — Machining & Fabrication — TechPro Industries Inc.", "desc": "Precision CNC machining, custom welding and fabrication, reverse engineering and assembly for steel, mining, power generation and automation." },
+    "gallery": { "title": "Gallery — TechPro Industries Inc.", "desc": "Photos of machined housings, shafts, rollers, weldments and precision parts produced at TechPro Industries Inc." },
+    "contact": { "title": "Contact Us — TechPro Industries Inc.", "desc": "Get in touch with TechPro Industries Inc., Units 7-8, 1060 Meyerside Drive, Mississauga, ON. Call (905) 795-9454 or send us a message." },
+    "privacy": { "title": "Privacy Policy — TechPro Industries Inc.", "desc": "How TechPro Industries Inc. handles personal information collected through this website." },
+    "terms": { "title": "Terms of Use — TechPro Industries Inc.", "desc": "Terms of use for the TechPro Industries Inc. website." },
+    "notfound": { "title": "Page not found — TechPro Industries Inc.", "desc": "The page you are looking for does not exist." }
+  },
+  "fr": {
+    "home": { "title": "TechPro Industries Inc. — Usinage de précision et fabrication, Mississauga", "desc": "TechPro Industries Inc. est votre partenaire de confiance en usinage CNC avancé et en fabrication à Mississauga, en Ontario. Depuis 2006. Précision. Partenariat. Performance." },
+    "about": { "title": "À propos — TechPro Industries Inc.", "desc": "Notre mission, notre vision et nos valeurs : des solutions d’usinage et de fabrication fiables et de haute qualité." },
+    "machines": { "title": "Nos machines — TechPro Industries Inc.", "desc": "Aléseuses horizontales, centres d’usinage verticaux et à portique SMART, fraiseuses HAAS et tours — spécifications de nos équipements." },
+    "services": { "title": "Services — Usinage et fabrication — TechPro Industries Inc.", "desc": "Usinage CNC de précision, soudage et fabrication sur mesure, rétro-ingénierie et assemblage pour l’acier, les mines, l’énergie et l’automatisation." },
+    "gallery": { "title": "Galerie — TechPro Industries Inc.", "desc": "Photos de boîtiers usinés, d’arbres, de rouleaux, de soudures et de pièces de précision produits chez TechPro Industries Inc." },
+    "contact": { "title": "Nous joindre — TechPro Industries Inc.", "desc": "Contactez TechPro Industries Inc., unités 7-8, 1060 Meyerside Drive, Mississauga (Ontario). Appelez au (905) 795-9454 ou écrivez-nous." },
+    "privacy": { "title": "Politique de confidentialité — TechPro Industries Inc.", "desc": "Comment TechPro Industries Inc. traite les renseignements personnels recueillis par ce site Web." },
+    "terms": { "title": "Conditions d’utilisation — TechPro Industries Inc.", "desc": "Conditions d’utilisation du site Web de TechPro Industries Inc." },
+    "notfound": { "title": "Page introuvable — TechPro Industries Inc.", "desc": "La page que vous cherchez n’existe pas." }
+  }
+}

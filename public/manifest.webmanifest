@@ -1,0 +1,46 @@
+{
+  "name": "TechPro Industries Inc.",
+  "short_name": "TechPro",
+  "description": "Precision machining and CWB-certified fabrication in Mississauga, Ontario since 2006.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1226",
+  "theme_color": "#0a1226",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Contact",
+      "url": "/contact/"
+    },
+    {
+      "name": "Our Machines",
+      "url": "/machines/"
+    },
+    {
+      "name": "Gallery",
+      "url": "/gallery/"
+    }
+  ],
+  "lang": "en-CA"
+}

@@ -51,22 +51,21 @@ function Hero({ go }: { go: Go }) {
           <motion.div variants={v} transition={{ duration: 0.8, ease }} className="mt-8"><Button onClick={() => go('contact')}>{t('Get In Touch')}</Button></motion.div>
         </motion.div>
 
-        {/* Product stage: clean photo of the real machine on its original white backdrop */}
+        {/* Product stage: transparent cut-out of the real machine photo */}
         <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none">
-          <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/20">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                key={HERO_MACHINES[i]}
-                src={img(HERO_MACHINES[i])}
-                alt={t('TechPro machine')}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.7, ease }}
-                className="absolute inset-0 h-full w-full object-contain"
-              />
-            </AnimatePresence>
-          </div>
+          <div className="absolute inset-[20%] rounded-full bg-brand/15 blur-3xl" />
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.img
+              key={HERO_MACHINES[i]}
+              src={img(HERO_MACHINES[i])}
+              alt={t('TechPro machine')}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.7, ease }}
+              className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.55)]"
+            />
+          </AnimatePresence>
         </div>
 
         <div className="absolute bottom-24 left-6 flex items-center gap-2 sm:gap-3 lg:bottom-28 lg:left-10" role="tablist" aria-label={t('Hero slides')}>
